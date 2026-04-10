@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酒瘾人格测试 | 发现你的内在性格</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="intro-page" class="page active">
+            <div class="header">
+                <h1>🍷 酒瘾人格测试</h1>
+                <p class="subtitle">通过10道题，发现你最像哪种酒</p>
+            </div>
+            <div class="intro-content">
+                <div class="intro-text">
+                    <p>你是浓烈的威士忌，还是清甜的小甜水？</p>
+                    <p>是千杯不倒的二锅头，还是清爽的莫斯科骡子？</p>
+                </div>
+                <button class="start-btn" onclick="startTest()">开始测试</button>
+            </div>
+        </div>
+
+        <div id="test-page" class="page">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="question-container">
+                <span class="question-number" id="q-number">第 1 题 / 10</span>
+                <h2 class="question-text" id="question"></h2>
+                <div class="options" id="options"></div>
+            </div>
+        </div>
+
+        <div id="result-page" class="page">
+            <div class="result-container">
+                <p class="result-label">你的人格类型是</p>
+                <div class="result-drink" id="result-drink"></div>
+                <h1 class="result-title" id="result-title"></h1>
+                <p class="result-subtitle" id="result-subtitle"></p>
+
+                <div class="result-quote" id="result-quote"></div>
+
+                <div class="dimensions">
+                    <div class="dimension-item">
+                        <div class="dimension-header">
+                            <span class="dimension-name">社交能量</span>
+                            <span class="dimension-value" id="dim-social"></span>
+                        </div>
+                        <div class="dimension-bar">
+                            <div class="dimension-fill" id="bar-social"></div>
+                        </div>
+                    </div>
+                    <div class="dimension-item">
+                        <div class="dimension-header">
+                            <span class="dimension-name">行动力</span>
+                            <span class="dimension-value" id="dim-action"></span>
+                        </div>
+                        <div class="dimension-bar">
+                            <div class="dimension-fill" id="bar-action"></div>
+                        </div>
+                    </div>
+                    <div class="dimension-item">
+                        <div class="dimension-header">
+                            <span class="dimension-name">情绪稳定</span>
+                            <span class="dimension-value" id="dim-emotion"></span>
+                        </div>
+                        <div class="dimension-bar">
+                            <div class="dimension-fill" id="bar-emotion"></div>
+                        </div>
+                    </div>
+                    <div class="dimension-item">
+                        <div class="dimension-header">
+                            <span class="dimension-name">亲密需求</span>
+                            <span class="dimension-value" id="dim-intimacy"></span>
+                        </div>
+                        <div class="dimension-bar">
+                            <div class="dimension-fill" id="bar-intimacy"></div>
+                        </div>
+                    </div>
+                    <div class="dimension-item">
+                        <div class="dimension-header">
+                            <span class="dimension-name">好奇心</span>
+                            <span class="dimension-value" id="dim-curious"></span>
+                        </div>
+                        <div class="dimension-bar">
+                            <div class="dimension-fill" id="bar-curious"></div>
+                        </div>
+                    </div>
+                    <div class="dimension-item">
+                        <div class="dimension-header">
+                            <span class="dimension-name">包容度</span>
+                            <span class="dimension-value" id="dim-tolerance"></span>
+                        </div>
+                        <div class="dimension-bar">
+                            <div class="dimension-fill" id="bar-tolerance"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-description">
+                    <div class="result-section">
+                        <h3>🍸 酒局表现</h3>
+                        <p id="party-behavior"></p>
+                    </div>
+                    <div class="result-section">
+                        <h3>✨ 性格深度解析</h3>
+                        <p id="personality"></p>
+                    </div>
+                    <div class="result-section">
+                        <h3>💡 人生建议</h3>
+                        <p id="advice"></p>
+                    </div>
+                    <div class="result-section">
+                        <h3>🥂 最佳酒搭子</h3>
+                        <p id="best-match"></p>
+                    </div>
+                </div>
+
+                <div class="result-moment" id="result-moment"></div>
+
+                <button class="restart-btn" onclick="restartTest()">再测一次</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
