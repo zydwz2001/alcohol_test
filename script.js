@@ -312,23 +312,28 @@ function showResult() {
 }
 
 function getResultKey() {
-    let countA = answers.filter(a => a === 'A').length;
-    let countB = answers.filter(a => a === 'B').length;
-    let countC = answers.filter(a => a === 'C').length;
+    const scoreMap = { A: 0, B: 1, C: 2 };
+    const totalScore = answers.reduce((sum, answer) => sum + scoreMap[answer], 0);
+    const resultScale = [
+        "AAAAA",
+        "AAAAB",
+        "AAABB",
+        "AABBB",
+        "ABBBB",
+        "BBBBB",
+        "BBBBC",
+        "BBBCC",
+        "BBCCC",
+        "BCCCC",
+        "CCCCC"
+    ];
 
-    if (countA >= 4) return "AAAAA";
-    if (countA >= 3 && countB >= 2) return "AAAAB";
-    if (countA >= 2 && countB >= 3) return "AAABB";
-    if (countA >= 1 && countB >= 4) return "AABBB";
-    if (countA >= 1 && countB >= 3) return "ABBBB";
-    if (countB >= 5) return "BBBBB";
-    if (countB >= 4 && countC >= 1) return "BBBBC";
-    if (countB >= 3 && countC >= 2) return "BBBCC";
-    if (countB >= 2 && countC >= 3) return "BBCCC";
-    if (countB >= 1 && countC >= 4) return "BCCCC";
-    if (countC >= 5) return "CCCCC";
+    const index = Math.min(
+        resultScale.length - 1,
+        Math.floor((totalScore / (questions.length * 2)) * resultScale.length)
+    );
 
-    return "BBBBB";
+    return resultScale[index];
 }
 
 function restartTest() {
